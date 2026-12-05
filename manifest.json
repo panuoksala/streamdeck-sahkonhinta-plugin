@@ -1,8 +1,8 @@
 {
   "Actions": [
     {
-      "Icon": "images/icon_small",
-      "Name": "Pörssisähkön hinta",
+      "Icon": "images/icon_action",
+      "Name": "Show Spot Price",
       "States": [
         {
           "Image": "images/icon_small"
@@ -13,18 +13,17 @@
       "UUID": "net.oksala.sahkonhinta.price"
     }
   ],
-  "Category": "Pörssisähkön hinta",
-  "CategoryIcon": "images/icon_small",
-  "Disabled": false,
+  "Category": "Finnish Electricity Price",
+  "CategoryIcon": "images/icon_category",
   "Author": "Panu Oksala",
   "CodePath": "StreamDeckSahkonhinta.exe",
   "PropertyInspectorPath": "property_inspector/property_inspector.html",
   "Description": "Stream Deck plugin for showing the current Finnish electricity spot price (spot-hinta.fi) by Panu Oksala.",
-  "Name": "Pörssisähkön hinta",
-  "Icon": "images/icon_large",
+  "Name": "Finnish Electricity Price",
+  "Icon": "images/plugin_icon",
   "URL": "https://github.com/panuoksala/streamdeck-sahkonhinta-plugin",
   "UUID": "net.oksala.sahkonhinta",
-  "Version": "0.1.0",
+  "Version": "1.0.0.0",
   "SDKVersion": 3,
   "Software": {
     "MinimumVersion": "6.9"

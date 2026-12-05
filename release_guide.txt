@@ -1,3 +1,14 @@
-﻿~\AppData\Roaming\Elgato\StreamDeck\Plugins
+﻿Run from the repository root with the .NET 10 SDK and Elgato CLI installed.
+Keep Version in StreamDeckSahkonhinta.csproj and manifest.json synchronized.
+Elgato requires a fourth version component: project 1.0.0 uses manifest 1.0.0.0.
 
-.\DistributionTool.exe -b -i net.oksala.sahkonhinta.sdPlugin -o Release
+Publish a self-contained Windows x64 release (no separate .NET runtime required):
+dotnet publish .\StreamDeckSahkonhinta.csproj -c Release -r win-x64 --self-contained true -o .\Release\net.oksala.sahkonhinta.sdPlugin
+
+Validate and package:
+streamdeck validate .\Release\net.oksala.sahkonhinta.sdPlugin
+streamdeck pack .\Release\net.oksala.sahkonhinta.sdPlugin --output .\Release --force
+
+Distributable: Release\net.oksala.sahkonhinta.streamDeckPlugin
+Double-click the package to install it in Stream Deck.
+Gallery images are uploaded separately through Maker Console.
