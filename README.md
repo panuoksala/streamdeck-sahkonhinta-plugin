@@ -1,6 +1,6 @@
 [![.NET](https://github.com/panuoksala/streamdeck-sahkonhinta-plugin/actions/workflows/dotnet.yml/badge.svg?branch=main)](https://github.com/panuoksala/streamdeck-sahkonhinta-plugin/actions/workflows/dotnet.yml)
 
-# Pörssisähkön hinta (Finnish electricity price) plugin
+# Finnish Electricity Price plugin
 
 Source code of a Finnish electricity spot price plugin by Panu Oksala for [Elgato Stream Deck][Stream Deck]. This project works currently only on Windows devices.
 Project is created by using the [Stream Deck C# Toolkit][Stream Deck C# Toolkit Homepage].
@@ -8,7 +8,7 @@ Use GitHub issues to submit any bugs / feature requests.
 
 ## How to use this plugin
 
-Add the "Pörssisähkön hinta" button to your Stream Deck. The button shows the current Finnish
+Add the "Show Spot Price" button to your Stream Deck. The button shows the current Finnish
 electricity spot price (c/kWh, 15-minute resolution) and changes color based on the configured
 low/high price thresholds.
 
@@ -33,6 +33,30 @@ limits most endpoints to about 1 request/minute per IP address).
 | Medium price color        |Icon color used when the price is between the low and high thresholds.|
 | High price color          |Icon color used when the price is at or above the high threshold.|
 | Errors                    |Shows the possible error message that is received when the button action is invoked.|
+
+## Marketplace gallery
+
+The three PNG files in `images\gallery_drafts` are 1920 x 960 Marketplace gallery images:
+
+* `gallery_1_hero.png`: the current Finnish spot price on a Stream Deck key.
+* `gallery_2_states.png`: low, medium, and high price examples.
+* `gallery_3_config.png`: the two price thresholds and three configurable price colors.
+
+Regenerate them on Windows with PowerShell 7:
+
+```powershell
+pwsh -File .\scripts\generate-marketplace-samples.ps1
+```
+
+The generator reuses `Services\IconRenderer.cs`, the original key artwork, and the default
+settings. Gallery keys are rendered at presentation resolution, not enlarged screenshots.
+The settings card is an explanatory illustration, not a screenshot of the property inspector;
+prices and settings are illustrative. Renderer-matched 144 x 144 key samples are also saved
+in `images\marketplace_samples`. No plugin behavior is changed by image generation.
+
+Upload the three gallery PNGs in Maker Console; the hero image can also be used as the
+product thumbnail. Disclose AI assistance with supporting media as required by
+[Elgato's product guidelines](https://docs.elgato.com/guidelines/products#ai-usage).
 
 ## Contribution guide
 
