@@ -23,7 +23,7 @@
   "Icon": "images/plugin_icon",
   "URL": "https://github.com/panuoksala/streamdeck-sahkonhinta-plugin",
   "UUID": "net.oksala.sahkonhinta",
-  "Version": "1.0.0.0",
+  "Version": "1.0.0.1",
   "SDKVersion": 3,
   "Software": {
     "MinimumVersion": "6.9"

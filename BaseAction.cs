@@ -1,4 +1,5 @@
-﻿using StreamDeckSahkonhinta.Models;
+﻿using Newtonsoft.Json.Linq;
+using StreamDeckSahkonhinta.Models;
 using StreamDeckLib;
 using StreamDeckLib.Messages;
 using System;
@@ -36,10 +37,9 @@ namespace StreamDeckSahkonhinta
 
         public override async Task OnWillAppear(StreamDeckEventPayload args)
         {
-            await base.OnWillAppear(args);
-
             try
             {
+                LoadSettings(args);
                 await UpdateDisplay(args);
                 StartBackgroundTask(args);
             }
@@ -51,10 +51,10 @@ namespace StreamDeckSahkonhinta
 
         public override async Task OnDidReceiveSettings(StreamDeckEventPayload args)
         {
-            await base.OnDidReceiveSettings(args);
-
             try
             {
+                LoadSettings(args);
+
                 // Threshold/color settings just changed in the Property Inspector; re-render
                 // immediately so the icon reflects them without waiting for the next tick/press.
                 await UpdateDisplay(args);
@@ -75,6 +75,13 @@ namespace StreamDeckSahkonhinta
             {
                 await OnError(args, ex);
             }
+        }
+
+        private void LoadSettings(StreamDeckEventPayload args)
+        {
+            // Deliberately not base.OnWillAppear/OnDidReceiveSettings, see SettingsLoader.
+            object settings = args.payload?.settings;
+            SettingsLoader.Apply(settings as JObject, SettingsModel);
         }
 
         public abstract Task UpdateDisplay(StreamDeckEventPayload args);

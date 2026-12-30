@@ -21,7 +21,8 @@ namespace StreamDeckSahkonhinta.Services
         private const int Size = 144;
         private const string BackgroundColor = "#12141a";
 
-        private static readonly string BackgroundImagePath = Path.Combine(AppContext.BaseDirectory, "images", "icon_small.png");
+        // Embedded in the assembly: files shipped next to it may be encrypted by Marketplace DRM.
+        private const string BackgroundResourceName = "icon_small.png";
 
         /// <summary>
         /// Neutral gray accent, used before any price has ever been successfully loaded.
@@ -61,9 +62,10 @@ namespace StreamDeckSahkonhinta.Services
         {
             using var path = RoundedRect(new Rectangle(0, 0, Size, Size), 26);
 
-            if (File.Exists(BackgroundImagePath))
+            using var backgroundStream = typeof(IconRenderer).Assembly.GetManifestResourceStream(BackgroundResourceName);
+            if (backgroundStream != null)
             {
-                using var backgroundImage = Image.FromFile(BackgroundImagePath);
+                using var backgroundImage = Image.FromStream(backgroundStream);
                 using var clippedRegion = new Region(path);
                 var previousClip = g.Clip;
                 g.Clip = clippedRegion;

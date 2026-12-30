@@ -19,6 +19,8 @@ namespace StreamDeckSahkonhinta.Services
         private static readonly HttpClient _httpClient = new HttpClient
         {
             BaseAddress = new Uri("https://api.spot-hinta.fi/"),
+            // The default 100 s would leave the keys without a value for that long.
+            Timeout = TimeSpan.FromSeconds(10),
         };
 
         private readonly ILogger _logger;

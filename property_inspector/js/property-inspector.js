@@ -50,23 +50,23 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
             case "didReceiveSettings":
                 if (jsonObj.payload.settings.settingsModel.LowPriceThreshold !== undefined) {
                     settingsModel.LowPriceThreshold = jsonObj.payload.settings.settingsModel.LowPriceThreshold;
-                    document.getElementById('txtLowPriceThreshold').value = settingsModel.LowPriceThreshold;
+                    showValue('txtLowPriceThreshold', settingsModel.LowPriceThreshold);
                 }
                 if (jsonObj.payload.settings.settingsModel.HighPriceThreshold !== undefined) {
                     settingsModel.HighPriceThreshold = jsonObj.payload.settings.settingsModel.HighPriceThreshold;
-                    document.getElementById('txtHighPriceThreshold').value = settingsModel.HighPriceThreshold;
+                    showValue('txtHighPriceThreshold', settingsModel.HighPriceThreshold);
                 }
                 if (jsonObj.payload.settings.settingsModel.LowPriceColor !== undefined) {
                     settingsModel.LowPriceColor = jsonObj.payload.settings.settingsModel.LowPriceColor;
-                    document.getElementById('txtLowPriceColor').value = settingsModel.LowPriceColor;
+                    showValue('txtLowPriceColor', settingsModel.LowPriceColor);
                 }
                 if (jsonObj.payload.settings.settingsModel.MediumPriceColor !== undefined) {
                     settingsModel.MediumPriceColor = jsonObj.payload.settings.settingsModel.MediumPriceColor;
-                    document.getElementById('txtMediumPriceColor').value = settingsModel.MediumPriceColor;
+                    showValue('txtMediumPriceColor', settingsModel.MediumPriceColor);
                 }
                 if (jsonObj.payload.settings.settingsModel.HighPriceColor !== undefined) {
                     settingsModel.HighPriceColor = jsonObj.payload.settings.settingsModel.HighPriceColor;
-                    document.getElementById('txtHighPriceColor').value = settingsModel.HighPriceColor;
+                    showValue('txtHighPriceColor', settingsModel.HighPriceColor);
                 }
                 if (jsonObj.payload.settings.settingsModel.ErrorMessage) {
                     settingsModel.ErrorMessage = jsonObj.payload.settings.settingsModel.ErrorMessage;
@@ -78,6 +78,15 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
         }
     };
 }
+
+// The plugin sends the settings back after every change. Writing into the field being edited would
+// move the caret and drop a half-typed decimal ("7." reads as empty), so that field is left alone.
+const showValue = (id, value) => {
+    const field = document.getElementById(id);
+    if (field !== document.activeElement) {
+        field.value = value;
+    }
+};
 
 const setSettings = (value, param) => {
     if (websocket) {

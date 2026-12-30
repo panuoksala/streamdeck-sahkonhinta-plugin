@@ -22,6 +22,15 @@ namespace StreamDeckSahkonhinta.Models
         public double? PriceWithTax { get; set; }
 
         /// <summary>
+        /// The price with tax in c/kWh (the API returns EUR/kWh), rounded to the two decimals the
+        /// key shows, so that the color is chosen from the same number the user reads.
+        /// </summary>
+        [JsonIgnore]
+        public double? CentsPerKwh => PriceWithTax is double eur
+            ? Math.Round(eur * 100, 2, MidpointRounding.AwayFromZero)
+            : null;
+
+        /// <summary>
         /// The slot length is fixed by the requested priceResolution (15 minutes for this plugin).
         /// </summary>
         public static readonly TimeSpan SlotLength = TimeSpan.FromMinutes(15);
